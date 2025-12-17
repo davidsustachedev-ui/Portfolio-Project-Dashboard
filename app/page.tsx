@@ -5,8 +5,9 @@ export default function Home() {
       <p className="mt-2 text-gray-600">
         Simple CRUD application built with Next.js and Supabase.
       </p>
+      <h2 className="text-xl font-bold">Hello World</h2>
     </main>
   );
 }
 
-console.log(process.env.NEXT_PUBLIC_SUPABASE_URL)
+
