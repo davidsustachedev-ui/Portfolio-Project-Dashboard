@@ -11,8 +11,8 @@ export async function GET() {
 
 export async function POST(request: Request) {
     const body = await request.json()
-    const { title, description } = body
-    const { data, error } = await supabase.from('projects').insert([{ title, description }])
+    const { title, description, github_url } = body
+    const { data, error } = await supabase.from('projects').insert([{ title, description, github_url }])
     if (error) {
         return NextResponse.json({ error: error.message }, { status: 500 })
     }
@@ -30,8 +30,8 @@ export async function DELETE(request: Request) {
 
 export async function PUT(request: Request) {
     const body = await request.json()
-    const { id, title, description } = body
-    const { data, error } = await supabase.from('projects').update({ title, description }).eq('id', id)
+    const { id, title, description, github_url } = body
+    const { data, error } = await supabase.from('projects').update({ title, description, github_url }).eq('id', id)
     if (error) {
         return NextResponse.json({ error: error.message }, { status: 500 })
     }
