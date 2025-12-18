@@ -4,6 +4,7 @@ import * as Dialog from '@radix-ui/react-dialog'
 import { Flex, Text, Button, Grid, Card, TextField } from "@radix-ui/themes";
 import { Theme } from "@radix-ui/themes";
 import { useEffect, useMemo, useState } from "react";
+import { wrap } from "module";
 
 type Project = {
 	id: string | number;
@@ -132,7 +133,7 @@ export default function Page() {
 
 	return (
 		<Theme>
-			{/* Replace <MyApp /> with actual page content or components */}
+			
 			<Flex 
       direction="column" 
       gap="6" 
@@ -140,10 +141,20 @@ export default function Page() {
       style={{ maxWidth: "900px", margin: "0 auto" }}
       >
         
-        <Flex justify="between" align="center">
-						<Text size="6" weight="bold">Portfolio Projects</Text>
-            
-          </Flex>
+       <Flex justify={"between"} align={"center"} wrap={"wrap"} gap={"3"}>
+
+        <Flex direction={"column"} gap = "1">
+          <Text
+            size = "5" weight = "bold">  Portfolio Projects
+          </Text>
+          <Text size = "2" color = "gray"> 
+            Welcome to your Project Dashboard.
+          </Text>
+        </Flex>
+       </Flex>
+
+
+
 					{error ? (
 						<Text color="red" size="2">
 							{error}
@@ -251,6 +262,8 @@ export default function Page() {
 								}}
 							/>
 							<Dialog.Content
+                
+								className="dialogContent"
 								style={{
 									position: "fixed",
 									top: "50%",
@@ -276,16 +289,24 @@ export default function Page() {
 										value={description}
 										onChange={(e) => setDescription(e.target.value)}
 									/>
+                  
 									<TextField.Root
 										placeholder="GitHub URL (https://...)"
 										value={githubUrl}
 										onChange={(e) => setGithubUrl(e.target.value)}
 									/>
-									<Flex justify="end" gap="2">
+									<Flex justify="end" gap="3" mt="2" className="dialogActions">
 										<Dialog.Close asChild>
-											<Button variant="soft">Cancel</Button>
+											<Button variant="surface" color="gray" className="btnCancel">
+												Cancel
+											</Button>
 										</Dialog.Close>
-										<Button disabled={!canSubmit} onClick={() => void createProject()}>
+										<Button
+											color="green"
+											disabled={!canSubmit}
+											onClick={() => void createProject()}
+											className="btnPrimary"
+										>
 											Create
 										</Button>
 									</Flex>
@@ -304,6 +325,7 @@ export default function Page() {
 								}}
 							/>
 							<Dialog.Content
+								className="dialogContent"
 								style={{
 									position: "fixed",
 									top: "50%",
@@ -334,10 +356,12 @@ export default function Page() {
 										value={githubUrl}
 										onChange={(e) => setGithubUrl(e.target.value)}
 									/>
-									<Flex justify="end" gap="2">
+									<Flex justify="end" gap="3" mt="2" className="dialogActions">
 										<Dialog.Close asChild>
 											<Button
-												variant="soft"
+												variant="surface"
+												color="gray"
+												className="btnCancel"
 												onClick={() => {
 													setEditOpen(false);
 													setActiveProject(null);
@@ -346,7 +370,12 @@ export default function Page() {
 												Cancel
 											</Button>
 										</Dialog.Close>
-										<Button disabled={!canSubmit} onClick={() => void updateProject()}>
+										<Button
+											color="blue"
+											disabled={!canSubmit}
+											onClick={() => void updateProject()}
+											className="btnPrimary"
+										>
 											Save
 										</Button>
 									</Flex>
